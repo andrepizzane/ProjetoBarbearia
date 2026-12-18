@@ -18,3 +18,12 @@ barbers:[{id:'lucas',name:'Lucas Ferreira',com:50,off:[]},{id:'gabriel',name:'Ga
 cuts:[{id:'c1',name:'Degradê',desc:'Laterais em fade e topo texturizado.',art:'fade'},{id:'c2',name:'Social',desc:'Clássico, alinhado e fácil de manter.',art:'social'},{id:'c3',name:'Buzz cut',desc:'Máquina baixa em toda a cabeça.',art:'buzz'},{id:'c4',name:'Topete',desc:'Volume na frente, penteado para trás.',art:'top'},{id:'c5',name:'Crespo com fade',desc:'Cachos definidos com laterais baixas.',art:'curl'},{id:'c6',name:'Mullet moderno',desc:'Curto na frente, comprimento na nuca.',art:'mullet'}],
 coupons:[{code:'BEMVINDO10',pct:10}],
 plans:[{id:'mensal',name:'Plano mensal',price:80,cortes:2,sobr:2}]};
+
+/* rótulos das colunas para as tabelas virarem cartões no celular */
+function stackTables(root){
+  root.querySelectorAll('table').forEach(t=>{
+    const heads=[...t.querySelectorAll('tr:first-child th')].map(h=>h.textContent.trim());
+    if(!heads.length)return;t.classList.add('stack');
+    t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&heads[i]){c.dataset.label=heads[i];if(!c.firstElementChild||c.firstElementChild.tagName!=='DIV'||c.children.length>1)c.innerHTML='<div>'+c.innerHTML+'</div>'}}));
+  });
+}
