@@ -29,7 +29,10 @@ function renderStatic(){
  $('#hoursTxt').textContent='Atendimento: '+cfg.hours.map((h,i)=>h?`${DOW[i]} ${hhmm(h[0])}–${hhmm(h[1])}`:DOW[i]+' fechado').join(' · ');
  const r=Object.values(revs).flatMap(d=>d.items||[]).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
  $('#revs').innerHTML=r.map(r=>`<div class="panel"><div class="gt">${'★'.repeat(+r.stars)}</div><p>${esc(r.text)}</p><div class="mut">Atendimento com ${esc(barber(r.barber)?.name||'nossa equipe')}</div></div>`).join('')||'<p class="mut">As avaliações aparecem aqui depois dos primeiros atendimentos.</p>';
- $('#foot').innerHTML=`<div><div class="logo">BARBEARIA <b>EXCLUSIVA</b></div><p class="mut">Mais que um corte, uma experiência.</p></div><div><h3>Contato</h3><div>${esc(cfg.phone)}</div><div class="mut">${esc(cfg.address)}</div></div>`}
+ const q=encodeURIComponent(cfg.address||''),foot=`<div><div class="logo">BARBEARIA <b>EXCLUSIVA</b></div><p class="mut">Mais que um corte, uma experiência.</p></div><div><h3>Contato</h3><div>${esc(cfg.phone)}</div></div><div><h3>Onde estamos</h3><p class="mut">${esc(cfg.address)}</p><div class="row"><a class="btn sm mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir no Google Maps</a><a class="btn sm mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Como chegar</a></div></div><div class="mapa" id="mapa"></div>`;
+ if($('#foot').dataset.h!==foot){$('#foot').innerHTML=foot;$('#foot').dataset.h=foot;
+  /* o mapa só é recriado quando o endereço muda, para não piscar a cada atualização */
+  if(cfg.address)$('#mapa').innerHTML=`<iframe title="Mapa com a localização da barbearia" src="https://www.google.com/maps?q=${q}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`}}
 function renderProfile(){
  const me=myDoc(),list=[...(me.items||[])].filter(b=>!b.block&&!b.walk).sort((a,b)=>when(b)-when(a));
  const mine=(revs[uid]?.items)||[];
