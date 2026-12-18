@@ -1,0 +1,1 @@
+Aqui o servidor cria o dados.json (contas e agendamentos). Faça cópia de segurança e não publique.

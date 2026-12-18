@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbearia Exclusiva</title>
+<meta name="claude:search" content="Site de agendamento de barbearia em português, branco, azul-marinho e vermelho. O cliente vê um carrossel de cortes, agenda serviço, barbeiro e horário e acompanha tudo no perfil. Há um painel administrativo com agenda, faturamento e cadastros, no estilo do Booksy.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#inicio">BARBEARIA <b>EXCLUSIVA</b></a>
+<nav><a href="#inicio">Início</a><a href="#cortes">Cortes</a><a href="#planos">Planos</a><a href="#agendar">Agendar</a><a href="#perfil">Meu perfil</a><a href="#admin" id="navAdmin" hidden>Admin</a><a href="#entrar" id="navIn">Entrar</a><a href="#inicio" id="navOut" hidden>Sair</a></nav>
+</div></header>
+<main id="home">
+<div class="hero"><img src="img/hero.jpg" alt="Cliente relaxando na cadeira durante o acabamento da barba"><div class="wrap">
+<h1>Corte e barba<br>com hora marcada</h1>
+<p>Escolha o barbeiro e o horário pela internet. Sem fila.</p><a class="btn gold" href="#agendar">Agendar agora</a></div></div>
+<div class="wrap">
+<div id="aviso"></div>
+<section id="cortes"><div class="row sp"><h2>Nossos cortes</h2><div class="row"><button id="pause" aria-pressed="false">Pausar</button><button id="prev" aria-label="Corte anterior">‹</button><button id="next" aria-label="Próximo corte">›</button></div></div><div class="car" id="car" tabindex="0" aria-label="Carrossel de cortes"></div></section>
+<section id="planos"><h2>Planos</h2><div class="grid" id="plans"></div></section>
+<section id="agendar"><div class="panel"><h2>Agende seu horário</h2><div class="mut" id="hoursTxt"></div><div class="cols" id="book"></div></div></section>
+<section><h2>O que dizem os clientes</h2><div class="grid" id="revs"></div></section>
+</div></main>
+<main id="perfil" class="wrap" hidden></main>
+<main id="admin" class="wrap" hidden></main>
+<main id="entrar" class="wrap" hidden><section class="grid" style="max-width:760px;margin:0 auto">
+<form class="panel" id="fLogin"><h2>Entrar</h2><p class="mut">Clientes e barbeiros entram aqui.</p><label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Senha<input name="password" type="password" required autocomplete="current-password"></label><p><button class="gold">Entrar</button></p></form>
+<form class="panel" id="fReg"><h2>Criar conta</h2><p class="mut">Para clientes.</p><label>Nome<input name="name" required maxlength="80"></label><label>WhatsApp com DDD<input name="phone" type="tel" required></label><label>E-mail<input name="email" type="email" required></label><label>Senha (mínimo 8 caracteres)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><p><button class="gold">Criar conta</button></p></form>
+</section></main>
+<footer><div class="wrap grid" id="foot"></div></footer>
+<div id="toast" role="status" hidden></div>
+<script src="js/util.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/agenda.js"></script>
+<script src="js/cliente.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/render.js"></script>
+<script src="js/acoes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
