@@ -42,5 +42,19 @@ function renderProfile(){
  ${b.status==='concluido'&&!mine.some(r=>r.bk===b.id)?`<div class="form"><label>Nota<select id="s-${b.id}"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label>Comentário<input id="t-${b.id}" maxlength="200"></label><button class="sm" data-act="review" data-id="${b.id}">Publicar avaliação</button></div>`:''}</div>`};
  const done=list.filter(b=>b.status==='concluido').length;
  $('#perfil').innerHTML=`<section><h2>Meu perfil</h2><div class="panel form"><label>Nome<input id="pn" value="${esc(me.name)}"></label><label>WhatsApp<input id="pp" value="${esc(me.phone)}"></label><label>Barbeiro favorito<select id="pf"><option value="any">Sem preferência</option>${cfg.barbers.map(b=>`<option value="${esc(b.id)}" ${me.fav===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></label><button class="gold" data-act="profile">Salvar perfil</button></div>
+${contaHtml()}
 <p>Cartão fidelidade: <span class="gt">${'●'.repeat(done%10)}${'○'.repeat(10-done%10)}</span> <span class="mut">a cada 10 atendimentos, o próximo corte é por conta da casa.</span></p>
 <h3>Meus agendamentos</h3><div class="grid">${list.map(card).join('')||'<p class="mut">Você ainda não tem horários. <a class="gt" href="#agendar">Agendar agora</a></p>'}</div></section>`}
+
+/* dados da conta (CPF/CNPJ) e troca de senha, mostrados no perfil */
+function contaHtml(){
+ const u=usuario();if(!u)return'';
+ const emp=u.empresa;
+ return `<div class="panel" style="margin-top:12px"><h3>Dados da conta</h3><dl>
+  <dt>${u.tipo==='cnpj'?'CNPJ':'CPF'}</dt><dd>${esc(u.doc||'não informado')}</dd>
+  <dt>E-mail</dt><dd>${esc(u.email)}</dd>
+  ${emp?`<dt>Razão social</dt><dd>${esc(emp.razao)}</dd><dt>Receita Federal</dt><dd class="${u.verificado?'ok':'mut'}">${u.verificado?'Verificado: '+esc(emp.situacao):'Não verificado'}</dd>`:''}</dl>
+  <h3>Alterar senha</h3><div class="form"><label>Senha atual<input id="pw0" type="password" autocomplete="current-password"></label>
+  <label>Nova senha<input id="pw1" type="password" minlength="8" autocomplete="new-password"></label>
+  <label>Confirmar nova senha<input id="pw2" type="password" minlength="8" autocomplete="new-password"></label>
+  <button data-act="changepw">Alterar senha</button></div></div>`}

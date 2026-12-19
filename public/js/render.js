@@ -1,8 +1,9 @@
-function view(){const h=location.hash.slice(1);return h==='entrar'||(h==='perfil'&&!me)?'entrar':h==='perfil'?'perfil':h==='admin'&&isAdmin?'admin':'home'}
+const TELAS=['home','perfil','admin','entrar','esqueci','redefinir','privacidade'];
+function view(){const h=location.hash.slice(1).split('/')[0];if(['esqueci','redefinir','privacidade'].includes(h))return h;return h==='entrar'||(h==='perfil'&&!me)?'entrar':h==='perfil'?'perfil':h==='admin'&&isAdmin?'admin':'home'}
 let pending=false;
 function render(force){
  const v=view();
- for(const id of['home','perfil','admin','entrar'])$('#'+id).hidden=id!==v;
+ for(const id of TELAS)$('#'+id).hidden=id!==v;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===location.hash));
  $('#navAdmin').hidden=!isAdmin;
  renderCuts();renderStatic();renderPlans();

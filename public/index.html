@@ -27,10 +27,43 @@
 </div></main>
 <main id="perfil" class="wrap" hidden></main>
 <main id="admin" class="wrap" hidden></main>
-<main id="entrar" class="wrap" hidden><section class="grid" style="max-width:760px;margin:0 auto">
-<form class="panel" id="fLogin"><h2>Entrar</h2><p class="mut">Clientes e barbeiros entram aqui.</p><label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Senha<input name="password" type="password" required autocomplete="current-password"></label><p><button class="gold">Entrar</button></p></form>
-<form class="panel" id="fReg"><h2>Criar conta</h2><p class="mut">Para clientes.</p><label>Nome<input name="name" required maxlength="80"></label><label>WhatsApp com DDD<input name="phone" type="tel" required></label><label>E-mail<input name="email" type="email" required></label><label>Senha (mínimo 8 caracteres)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><p><button class="gold">Criar conta</button></p></form>
+<main id="entrar" class="wrap" hidden><section class="grid" style="max-width:920px;margin:0 auto;align-items:start">
+<form class="panel" id="fLogin"><h2>Entrar</h2><p class="mut">Use seu e-mail, CPF ou CNPJ.</p>
+<label>E-mail, CPF ou CNPJ<input name="login" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+<label>Senha<input name="password" type="password" required autocomplete="current-password"></label>
+<p class="row"><button class="gold">Entrar</button><a class="gt" href="#esqueci">Esqueci minha senha</a></p></form>
+<form class="panel" id="fReg"><h2>Criar conta</h2>
+<fieldset class="tipo"><legend class="mut">Tipo de cadastro</legend>
+<label class="radio"><input type="radio" name="tipo" value="cpf" checked> Pessoa física (CPF)</label>
+<label class="radio"><input type="radio" name="tipo" value="cnpj"> Pessoa jurídica (CNPJ)</label></fieldset>
+<label><span id="lDoc">CPF</span><input name="doc" id="rDoc" required inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00"></label>
+<p id="cnpjRow" hidden><button type="button" class="sm" id="bCnpj">Buscar dados na Receita Federal</button> <span class="mut" id="cnpjMsg"></span></p>
+<div id="empresa" class="panel emp" hidden></div>
+<label><span id="lNome">Nome completo</span><input name="name" id="rNome" required maxlength="80" autocomplete="name"></label>
+<label>WhatsApp com DDD<input name="phone" id="rTel" type="tel" required autocomplete="tel" inputmode="tel" maxlength="15" placeholder="(11) 99999-9999"></label>
+<label>E-mail<input name="email" id="rMail" type="email" required autocomplete="email"></label>
+<label>Senha (mínimo 8 caracteres)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Confirmar senha<input name="password2" type="password" minlength="8" required autocomplete="new-password"></label>
+<label class="check"><input type="checkbox" name="consent" required> Li e aceito a <a class="gt" href="#privacidade">Política de Privacidade</a></label>
+<p><button class="gold">Criar conta</button></p></form>
 </section></main>
+<main id="esqueci" class="wrap" hidden><section class="panel" style="max-width:480px;margin:36px auto 0"><h2>Esqueci minha senha</h2>
+<p class="mut">Digite o e-mail, CPF ou CNPJ da sua conta. Enviaremos um link para o e-mail cadastrado.</p>
+<form id="fForgot"><label>E-mail, CPF ou CNPJ<input name="login" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+<p class="row"><button class="gold">Enviar link</button><a class="gt" href="#entrar">Voltar</a></p></form>
+<p id="forgotMsg" class="ok" role="status" hidden></p></section></main>
+<main id="redefinir" class="wrap" hidden><section class="panel" style="max-width:480px;margin:36px auto 0"><h2>Nova senha</h2>
+<form id="fReset"><label>Nova senha (mínimo 8 caracteres)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Confirmar nova senha<input name="password2" type="password" minlength="8" required autocomplete="new-password"></label>
+<p class="row"><button class="gold">Salvar nova senha</button><a class="gt" href="#esqueci">Pedir outro link</a></p></form></section></main>
+<main id="privacidade" class="wrap" hidden><section class="panel texto" style="max-width:760px;margin:36px auto 0"><h2>Política de Privacidade</h2>
+<p>Esta política explica como a Barbearia Exclusiva trata os seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+<h3>Quais dados coletamos</h3><p>Nome ou razão social, CPF ou CNPJ, telefone (WhatsApp), e-mail, senha (guardada de forma criptografada) e o histórico dos seus agendamentos, planos e avaliações. Para CNPJ, também guardamos os dados públicos da empresa consultados na Receita Federal.</p>
+<h3>Para que usamos</h3><p>Criar e identificar a sua conta, marcar e lembrar horários, controlar planos e pagamentos feitos na barbearia, e responder dúvidas. Não vendemos os seus dados.</p>
+<h3>Com quem compartilhamos</h3><p>Apenas com serviços necessários para o funcionamento do site: WhatsApp (Meta), para enviar lembretes de horário; serviço de e-mail, para enviar o link de redefinição de senha; BrasilAPI e Receita Federal, que recebem só o número do CNPJ digitado; e Google Maps, que exibe o mapa da barbearia.</p>
+<h3>Por quanto tempo guardamos</h3><p>Enquanto a sua conta existir ou for necessário para cumprir obrigações legais.</p>
+<h3>Seus direitos</h3><p>Você pode pedir acesso, correção ou exclusão dos seus dados, e retirar o consentimento, a qualquer momento. Fale com a barbearia pelo telefone ou endereço que aparecem no rodapé do site.</p>
+<p><a class="gt" href="#entrar">Voltar</a></p></section></main>
 <footer><div class="wrap grid" id="foot"></div></footer>
 <div id="toast" role="status" hidden></div>
 <script src="js/util.js"></script>
@@ -40,6 +73,7 @@
 <script src="js/admin.js"></script>
 <script src="js/render.js"></script>
 <script src="js/acoes.js"></script>
+<script src="js/conta.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

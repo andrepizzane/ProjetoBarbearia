@@ -34,6 +34,10 @@ const act={
  async endplan(o,el){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Confirmar';return false}
   const d=new Date();d.setDate(d.getDate()-1);await write('subs/'+o,{...subs[o],end:iso(d)});toast('Plano encerrado.')},
  async sent(id,el){await patch(el.dataset.o,d=>d.items.find(x=>x.id===id).reminded=true);toast('Marcado como enviado.')},
+ async changepw(){const a=$('#pw0').value,n=$('#pw1').value;
+  if(!a||!n)return toast('Preencha a senha atual e a nova.');
+  if(n!==$('#pw2').value)return toast('As senhas novas não conferem.');
+  await api('/api/password','POST',{atual:a,nova:n});['#pw0','#pw1','#pw2'].forEach(i=>$(i).value='');toast('Senha alterada. Os outros aparelhos foram desconectados.')},
  async profile(){const n=$('#pn').value.trim(),p=$('#pp').value.trim(),f=$('#pf').value;await patch(uid,d=>{d.name=n;d.phone=p;d.fav=f});sel.barber=f;$('#cn').value=n;$('#cp').value=p;toast('Perfil salvo.')},
  resched:id=>{const b=myDoc().items.find(x=>x.id===id);fill(b);sel.edit=id;goBook()},
  again:id=>{fill(myDoc().items.find(x=>x.id===id));sel.edit=null;goBook()},

@@ -2,6 +2,7 @@
 const { db, save } = require('./banco');
 const { config } = require('./config');
 const { fail } = require('./erros');
+const { exibir } = require('./documento-br');
 const { mins, iso, when, allItems, holds, conflict, buildBooking } = require('./agendamento');
 
 function clientBookings(u, input) {
@@ -54,7 +55,10 @@ function dataFor(u) {
   }
   for (const b of allItems().filter(x => holds(x) && x.date >= iso()))
     (docs['busy/' + b.owner] ||= { slots: [] }).slots.push({ id: b.id, barber: b.barber, date: b.date, start: mins(b.time), dur: b.dur });
-  return { user: u ? { id: u.id, role: u.role } : null, docs };
+  const user = u ? { id: u.id, role: u.role, email: u.email, tipo: u.doc?.tipo || null, doc: exibir(u.doc), empresa: u.company || null, verificado: !!u.verified } : null;
+  const people = u?.role === 'admin' ? Object.fromEntries(db.users.filter(x => x.role === 'client').map(x =>
+    [x.id, { email: x.email, tipo: x.doc?.tipo || null, doc: exibir(x.doc), empresa: x.company?.razao || '' }])) : undefined;
+  return { user, people, docs };
 }
 
 module.exports = { putDoc, dataFor };

@@ -21,6 +21,16 @@ ProjetoBarbearia/
 └── dados/             contas e agendamentos (criado ao rodar)
 ```
 
+## Login, CPF/CNPJ e recuperação de senha
+
+- Cliente entra com **e-mail, CPF ou CNPJ** + senha. O cadastro pede CPF ou CNPJ (validados pelos dígitos verificadores; o CNPJ alfanumérico novo também é aceito).
+- **CNPJ:** os dados (razão social, situação, endereço, telefone) são buscados na BrasilAPI (dados da Receita Federal), com ReceitaWS de reserva. Não existe API oficial gratuita da Receita. Só CNPJ com situação ATIVA se cadastra; se as APIs estiverem fora do ar, o cadastro segue como "não verificado".
+- **CPF:** não existe API pública para consultar; só se valida o número.
+- **Esqueci minha senha:** gera link de uso único, válido por 1 hora. Configure `SITE_URL`, `RESEND_API_KEY` e `EMAIL_FROM` no `.env`. Sem a chave, o link é impresso no terminal do servidor. Com o remetente padrão do Resend, o e-mail só chega para o dono da conta Resend até você verificar um domínio.
+- Senhas com scrypt, CPF mascarado na tela, bloqueio por tentativas, sessões antigas encerradas ao trocar a senha.
+- A página `#privacidade` é um modelo básico de LGPD: peça revisão a um advogado antes de publicar.
+- Testes automáticos: `npm test` (Node 20+).
+
 ## WhatsApp automático
 1. Crie um app em developers.facebook.com com o produto WhatsApp.
 2. Crie e aprove o modelo `lembrete_horario` (categoria Utilidade, idioma pt_BR):
