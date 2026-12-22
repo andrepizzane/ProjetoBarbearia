@@ -1,13 +1,16 @@
-const car=$('#car');let paused=false,held=0,pos=0,last=0;
+const car=$('#car');let paused=reduzMovimento.matches,held=0,pos=0,last=0;
+if(paused)$('#pause').textContent='Continuar';
+/* WCAG 2.2.2: movimento automático para enquanto o foco do teclado está no carrossel */
+const focoNoCarrossel=()=>{const a=document.activeElement;return !!a&&$('#cortes').contains(a)&&a.matches(':focus-visible')};
 const loop=()=>car.children.length?car.children[car.children.length/2].offsetLeft-car.firstElementChild.offsetLeft:0;
 function tick(t){const dt=Math.min(50,t-(last||t));last=t;const w=loop();
- if(w&&!paused&&t>held&&view()==='home'){if(Math.abs(car.scrollLeft-pos)>2)pos=car.scrollLeft;pos=(pos+dt*.05)%w;car.scrollLeft=pos}
+ if(w&&!paused&&!focoNoCarrossel()&&t>held&&view()==='home'){if(Math.abs(car.scrollLeft-pos)>2)pos=car.scrollLeft;pos=(pos+dt*.05)%w;car.scrollLeft=pos}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
-const slide=d=>{const w=loop(),step=car.firstElementChild.offsetWidth+14;held=performance.now()+1500;if(d<0&&car.scrollLeft<step)car.scrollLeft+=w;car.scrollBy({left:d*step,behavior:'smooth'})};
+const slide=d=>{const w=loop(),step=car.firstElementChild.offsetWidth+14;held=performance.now()+1500;if(d<0&&car.scrollLeft<step)car.scrollLeft+=w;car.scrollBy({left:d*step,behavior:reduzMovimento.matches?'auto':'smooth'})};
 $('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1);
-$('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Continuar':'Pausar';e.target.setAttribute('aria-pressed',paused)};
-car.onkeydown=e=>{if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1)};
+$('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Continuar':'Pausar'};
+car.onkeydown=e=>{if(e.target!==car)return;if(e.key==='ArrowRight'){e.preventDefault();slide(1)}if(e.key==='ArrowLeft'){e.preventDefault();slide(-1)}};
 car.ontouchstart=car.onwheel=()=>{held=performance.now()+2500};
 car.onpointerover=e=>{if(e.pointerType==='mouse'&&e.target.closest('button'))held=Infinity};
 car.onpointerout=()=>{held=0};

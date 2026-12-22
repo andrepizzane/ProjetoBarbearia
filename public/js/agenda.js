@@ -19,5 +19,5 @@ function free(bid,date,start,dur,taken=allBusy()){
  if(new Date(date+'T'+hhmm(start))<new Date())return false;
  return !taken.some(s=>s.barber===bid&&s.date===date&&s.id!==sel.edit&&start<s.start+s.dur&&s.start<start+dur)}
 const who=(date,start,dur,taken)=>(sel.barber==='any'?cfg.barbers.map(b=>b.id):[sel.barber]).find(id=>free(id,date,start,dur,taken));
-const rating=id=>{const r=Object.values(revs).flatMap(d=>d.items||[]).filter(r=>r.barber===id);return r.length?'★ '+(r.reduce((a,x)=>a+ +x.stars,0)/r.length).toFixed(1)+' ('+r.length+')':'Sem avaliações'};
+const rating=id=>{const r=Object.values(revs).flatMap(d=>d.items||[]).filter(r=>r.barber===id);return r.length?'<span aria-hidden="true">★ </span><span class="sr">Nota </span>'+(r.reduce((a,x)=>a+ +x.stars,0)/r.length).toFixed(1)+' ('+r.length+(r.length>1?' avaliações':' avaliação')+')':'Sem avaliações'};
 const myDoc=()=>books[uid]||{items:[]};

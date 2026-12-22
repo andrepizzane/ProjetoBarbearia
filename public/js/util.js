@@ -9,7 +9,11 @@ const hhmm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const when=b=>new Date(b.date+'T'+b.time+':00');
 const DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const ST={confirmado:'gt',concluido:'ok',faltou:'bad',cancelado:'mut'};
-function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,3500)}
+/* o aviso fica sempre no DOM (aria-live): zera e preenche de novo para o leitor de tela anunciar mesmo mensagem repetida */
+function toast(t){const e=$('#toast');clearTimeout(e.t);clearTimeout(e.u);e.classList.remove('show');e.textContent='';
+ e.u=setTimeout(()=>{e.textContent=t;e.classList.add('show')},60);
+ e.t=setTimeout(()=>{e.classList.remove('show');e.textContent=''},6000)}
+const stars=n=>`<span role="img" aria-label="Nota ${+n} de 5">${'★'.repeat(+n)}</span>`;
 
 const DEF={phone:'(11) 99999-9999',address:'Rua das Estrelas, 123 - São Paulo/SP',
 hours:[null,[540,1200],[540,1200],[540,1200],[540,1200],[540,1200],[540,1200]],
@@ -24,6 +28,10 @@ function stackTables(root){
   root.querySelectorAll('table').forEach(t=>{
     const heads=[...t.querySelectorAll('tr:first-child th')].map(h=>h.textContent.trim());
     if(!heads.length)return;t.classList.add('stack');
+    /* no celular a tabela vira cartões (display:block): os papéis mantêm a leitura como tabela */
+    t.setAttribute('role','table');t.querySelectorAll('tr').forEach(r=>r.setAttribute('role','row'));
+    t.querySelectorAll('th').forEach(h=>{h.setAttribute('role','columnheader');h.scope='col'});
+    t.querySelectorAll('td').forEach(c=>c.setAttribute('role','cell'));
     t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&heads[i]){c.dataset.label=heads[i];if(!c.firstElementChild||c.firstElementChild.tagName!=='DIV'||c.children.length>1)c.innerHTML='<div>'+c.innerHTML+'</div>'}}));
   });
 }

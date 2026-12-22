@@ -14,7 +14,7 @@ const act={
  barber:id=>{sel.barber=id},day:id=>{sel.date=id;sel.time=''},time:id=>{sel.time=id},
  month:n=>{sel.month=new Date(sel.month.getFullYear(),sel.month.getMonth()+ +n,1)},
  cut:()=>{if(!sel.svcs.length&&svc('corte'))sel.svcs=['corte'];goBook()},
- tab:id=>{tab=id;document.activeElement.blur()},
+ tab:id=>{tab=id},
  async confirm(){
   if(!me){location.hash='entrar';toast('Entre ou crie sua conta para agendar.');return}
   const t=totals(),name=$('#cn').value.trim(),phone=$('#cp').value.trim();sel.coupon=$('#cc').value.trim().toUpperCase();
@@ -31,7 +31,7 @@ const act={
   await patch(uid,d=>{d.name=n;d.phone=p;d.planReq=id});toast('Pedido enviado.')},
  async activate(o){const d=books[o],p=cfg.plans.find(x=>x.id===d.planReq)||cfg.plans[0],end=new Date();end.setDate(end.getDate()+30);
   await write('subs/'+o,{id:uidGen(),planId:p.id,price:+p.price,cortes:+p.cortes,sobr:+p.sobr,start:iso(new Date()),end:iso(end),history:[...(subs[o]?.history||[]),{date:iso(new Date()),price:+p.price}]});await patch(o,x=>delete x.planReq);toast('Plano ativado por 30 dias.')},
- async endplan(o,el){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Confirmar';return false}
+ async endplan(o,el){if(!el.dataset.sure){el.dataset.sure=1;el.removeAttribute('aria-label');el.textContent='Confirmar';toast('Toque em Confirmar para encerrar o plano.');return false}
   const d=new Date();d.setDate(d.getDate()-1);await write('subs/'+o,{...subs[o],end:iso(d)});toast('Plano encerrado.')},
  async sent(id,el){await patch(el.dataset.o,d=>d.items.find(x=>x.id===id).reminded=true);toast('Marcado como enviado.')},
  async changepw(){const a=$('#pw0').value,n=$('#pw1').value;
@@ -41,7 +41,7 @@ const act={
  async profile(){const n=$('#pn').value.trim(),p=$('#pp').value.trim(),f=$('#pf').value;await patch(uid,d=>{d.name=n;d.phone=p;d.fav=f});sel.barber=f;$('#cn').value=n;$('#cp').value=p;toast('Perfil salvo.')},
  resched:id=>{const b=myDoc().items.find(x=>x.id===id);fill(b);sel.edit=id;goBook()},
  again:id=>{fill(myDoc().items.find(x=>x.id===id));sel.edit=null;goBook()},
- async cancel(id,el){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Confirmar cancelamento';return false}
+ async cancel(id,el){if(!el.dataset.sure){el.dataset.sure=1;el.removeAttribute('aria-label');el.textContent='Confirmar cancelamento';toast('Toque em Confirmar cancelamento para cancelar o horário.');return false}
   await release(uid,id);await patch(uid,d=>d.items.find(x=>x.id===id).status='cancelado');if(sel.edit===id)sel.edit=null;toast('Agendamento cancelado.')},
  async review(id){const b=myDoc().items.find(x=>x.id===id),d=await read('reviews/'+uid);
   await write('reviews/'+uid,{items:[...(d.items||[]),{bk:id,barber:b.barber,stars:+$('#s-'+id).value,text:$('#t-'+id).value.trim(),date:iso(new Date())}]});toast('Avaliação publicada.')},
@@ -57,7 +57,7 @@ const act={
    if(inp.type==='number')v=Math.max(0,+v);if(f==='off')v=v.split(',').filter(x=>x!=='').map(Number);if(f==='code')v=v.toUpperCase();it[f]=v}
   if(!(it.name||it.code))return toast('Preencha o nome.');if(k==='services'&&!it.dur)return toast('A duração precisa ser maior que zero.');
   l[i]=it;await saveCfg({...cfg,[k]:l});toast('Salvo.')},
- async del(i,el){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Confirmar exclusão';return false}const k=el.dataset.v;await saveCfg({...cfg,[k]:cfg[k].filter((_,j)=>j!=i)});toast('Excluído.')},
+ async del(i,el){if(!el.dataset.sure){el.dataset.sure=1;el.removeAttribute('aria-label');el.textContent='Confirmar exclusão';toast('Toque em Confirmar exclusão para excluir.');return false}const k=el.dataset.v;await saveCfg({...cfg,[k]:cfg[k].filter((_,j)=>j!=i)});toast('Excluído.')},
  async settings(){const hours=DOW.map((_,i)=>{const a=$('#ho'+i).value,b=$('#hc'+i).value;return a&&b?[mins(a),mins(b)]:null});await saveCfg({...cfg,phone:$('#g-phone').value,address:$('#g-address').value,hours});toast('Ajustes salvos.')},
  async delrev(id,el){const o=el.dataset.o,d=await read('reviews/'+o);await write('reviews/'+o,{items:(d.items||[]).filter(r=>r.bk!==id)});toast('Avaliação removida.')},
  demo(){const items=[],slots=[];['João Pereira','Carlos Souza','André Lima','Bruno Alves','Pedro Rocha'].forEach((n,i)=>{const d=new Date();d.setDate(d.getDate()-(i<3?i+1:0));
@@ -67,7 +67,7 @@ const act={
 let working=false;
 document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-act]');if(!el||working)return;working=true;
- try{if(await act[el.dataset.act](el.dataset.id,el)!==false){if(!['confirm','walk'].includes(el.dataset.act))document.activeElement?.blur?.();render()}}
+ try{if(await act[el.dataset.act](el.dataset.id,el)!==false){render()}}
  catch(err){toast(err.msg||'Não foi possível salvar. Verifique sua conexão e permissão de acesso.')}
  working=false});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!document.activeElement?.matches('input,select')){pending=false;render()}},200));
