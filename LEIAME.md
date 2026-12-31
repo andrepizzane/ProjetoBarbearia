@@ -8,10 +8,21 @@
 Na primeira vez o terminal mostra o e-mail e a senha do barbeiro. Anote.
 Trocar senha ou criar outro login de barbeiro (com o servidor parado): `node server.js senha email@exemplo.com novaSenha`
 
+## Banco MySQL
+1. Instale o MySQL 8 (ou MariaDB, que já vem no XAMPP).
+2. Nesta pasta: `npm install`
+3. Crie o banco: `mysql -u root -p < banco/schema.sql` (ou importe o arquivo no phpMyAdmin / Workbench).
+4. Copie `.env.exemplo` para `.env` e preencha `DB_USER`, `DB_PASSWORD` e `DB_NAME=barbearia`.
+5. Se já existem dados no `dados.json`, com o servidor parado: `npm run migrar`
+6. `npm start`
+
+Rode só uma instância do servidor: ele mantém os dados em memória e grava no MySQL. Alterações feitas direto no banco só aparecem depois de reiniciar. Faça cópia de segurança com `mysqldump barbearia > copia.sql`.
+
 ## Pastas
 ```
 ProjetoBarbearia/
 ├── server.js          inicia tudo
+├── banco/             schema.sql (tabelas) e migrar.js
 ├── src/               servidor: login, regras, WhatsApp
 ├── public/
 │   ├── index.html
