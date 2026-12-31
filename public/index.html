@@ -32,7 +32,8 @@
 <main id="entrar" class="wrap" hidden><h1 class="sr">Entrar ou criar conta</h1><section class="grid" style="max-width:920px;margin:0 auto;align-items:start">
 <form class="panel" id="fLogin"><h2>Entrar</h2><p class="mut">Use seu e-mail, CPF ou CNPJ.</p>
 <label>E-mail, CPF ou CNPJ<input name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" enterkeyhint="next"></label>
-<label>Senha<input name="password" type="password" required autocomplete="current-password" enterkeyhint="go"></label>
+<label>Senha<input name="password" id="senha1" type="password" required autocomplete="current-password" enterkeyhint="go"></label>
+<label class="check versenha"><input type="checkbox" aria-controls="senha1"> Mostrar senha</label>
 <p class="row"><button class="gold">Entrar</button><a class="gt" href="#esqueci">Esqueci minha senha</a></p></form>
 <form class="panel" id="fReg"><h2>Criar conta</h2>
 <fieldset class="tipo"><legend class="mut">Tipo de cadastro</legend>
@@ -44,8 +45,9 @@
 <label><span id="lNome">Nome completo</span><input name="name" id="rNome" required maxlength="80" autocomplete="name"></label>
 <label>WhatsApp com DDD<input name="phone" id="rTel" type="tel" required autocomplete="tel" inputmode="tel" maxlength="15" placeholder="(11) 99999-9999"></label>
 <label>E-mail<input name="email" id="rMail" type="email" required autocomplete="email"></label>
-<label>Senha (mínimo 8 caracteres)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
-<label>Confirmar senha<input name="password2" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Senha (mínimo 8 caracteres)<input name="password" id="senha2" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Confirmar senha<input name="password2" id="senha3" type="password" minlength="8" required autocomplete="new-password"></label>
+<label class="check versenha"><input type="checkbox" data-todas="senha2 senha3" aria-controls="senha2 senha3"> Mostrar senhas</label>
 <label class="check"><input type="checkbox" name="consent" required> Li e aceito a <a class="gt" href="#privacidade">Política de Privacidade</a></label>
 <p><button class="gold">Criar conta</button></p></form>
 </section></main>
@@ -55,8 +57,9 @@
 <p class="row"><button class="gold">Enviar link</button><a class="gt" href="#entrar">Voltar</a></p></form>
 <p id="forgotMsg" class="ok" role="status" hidden></p></section></main>
 <main id="redefinir" class="wrap" hidden><section class="panel" style="max-width:480px;margin:36px auto 0"><h1 class="t">Nova senha</h1>
-<form id="fReset"><label>Nova senha (mínimo 8 caracteres)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
-<label>Confirmar nova senha<input name="password2" type="password" minlength="8" required autocomplete="new-password"></label>
+<form id="fReset"><label>Nova senha (mínimo 8 caracteres)<input name="password" id="senha4" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Confirmar nova senha<input name="password2" id="senha5" type="password" minlength="8" required autocomplete="new-password"></label>
+<label class="check versenha"><input type="checkbox" data-todas="senha4 senha5" aria-controls="senha4 senha5"> Mostrar senhas</label>
 <p class="row"><button class="gold">Salvar nova senha</button><a class="gt" href="#esqueci">Pedir outro link</a></p></form></section></main>
 <main id="privacidade" class="wrap" hidden><section class="panel texto" style="max-width:760px;margin:36px auto 0"><h1 class="t">Política de Privacidade</h1>
 <p>Esta política explica como a Barbearia Exclusiva trata os seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>

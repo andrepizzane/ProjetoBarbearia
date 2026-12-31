@@ -176,3 +176,6 @@ a.gt{text-decoration:underline;text-underline-offset:2px}
   .row a.gt,p a.gt{display:inline-block;padding:10px 4px}
   nav a{min-height:48px}
 }
+
+/* prévia do lembrete, como balão do WhatsApp */
+.zap{white-space:pre-line;background:#d9fdd3;color:#111b21;border-radius:8px 8px 2px 8px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}

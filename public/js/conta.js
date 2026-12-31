@@ -59,3 +59,10 @@ $('#fReset').onsubmit=async e=>{
  if(f.password.value!==f.password2.value)return toast('As senhas não conferem.');
  try{const d=await api('/api/reset','POST',{token,password:f.password.value});f.reset();toast(d.msg);location.hash='entrar'}
  catch(err){toast(err.msg||'Sem conexão com o servidor.')}};
+
+/* mostrar/ocultar senha: uma caixa abaixo de cada campo de senha do formulário */
+document.addEventListener('change',e=>{
+ if(!e.target.matches('.versenha input'))return;
+ const tipo=e.target.checked?'text':'password';
+ (e.target.dataset.todas||e.target.getAttribute('aria-controls')).split(' ').forEach(id=>document.getElementById(id).type=tipo)});
+document.addEventListener('reset',e=>e.target.querySelectorAll('.versenha input').forEach(c=>(c.dataset.todas||c.getAttribute('aria-controls')).split(' ').forEach(id=>document.getElementById(id).type='password')));
