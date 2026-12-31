@@ -45,7 +45,7 @@ ProjetoBarbearia/
 ## WhatsApp automático
 1. Crie um app em developers.facebook.com com o produto WhatsApp.
 2. Crie e aprove o modelo `lembrete_horario` (categoria Utilidade, idioma Português BR):
-   - **Cabeçalho (texto):** `Barbearia Exclusiva`
+   - **Cabeçalho:** texto `Barbearia Exclusiva`, ou imagem (nesse caso preencha `WHATSAPP_IMAGE_URL` no `.env` com o link https da foto)
    - **Corpo:**
      ```
      Olá, *{{1}}*! 💈
@@ -58,7 +58,7 @@ ProjetoBarbearia/
      Te esperamos. Até já! 👊
      ```
    - **Rodapé:** `Para remarcar, acesse seu perfil no site.`
-   - Exemplos pedidos pela Meta: `João`, `05/01/2027`, `14:30`, `Lucas Ferreira`.
+   - Exemplos pedidos pela Meta: `João`, `terça-feira, 05/01`, `14:30`, `Lucas Ferreira`.
 3. Copie `.env.exemplo` para `.env` e preencha WHATSAPP_TOKEN e WHATSAPP_PHONE_ID.
 O servidor confere a cada 5 minutos e avisa quem tem horário nas próximas 24h. A Meta pode cobrar por mensagem. O token de teste vence em 24h: para uso real, gere um token permanente (usuário do sistema no Gerenciador de Negócios). Com o número de teste, só chegam mensagens aos números cadastrados como destinatários.
 

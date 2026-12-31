@@ -23,9 +23,20 @@ function renderBook(){
  if(['cn','cp','cc'].includes(keep.f))$('#'+keep.f).focus()}
 const planDesc=p=>`${+p.cortes} cortes + ${+p.sobr} sobrancelhas por mês`;
 const soon=b=>b.status==='confirmado'&&when(b)>new Date()&&when(b)-Date.now()<864e5;
-const msg=b=>[`💈 *BARBEARIA EXCLUSIVA*`,'',`Olá, *${String(b.client||'').split(' ')[0]}*! Passando para lembrar do seu horário:`,'',
- `📅 *Data:* ${br(b.date)}`,`🕒 *Hora:* ${b.time}`,`✂️ *Barbeiro:* ${barber(b.barber)?.name||'nossa equipe'}`,...(b.names?[`🧾 *Serviço:* ${b.names}`]:[]),'',
- `_Não vai conseguir vir? Responda esta mensagem para avisar._`,'Até já! 👊'].join('\n');
+/* lembrete do WhatsApp: muda conforme o horário do envio, o dia e o agendamento */
+const msg=b=>{
+ const h=new Date().getHours(),ola=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ const amanha=new Date();amanha.setDate(amanha.getDate()+1);
+ const quando=b.date===iso(new Date())?'é *HOJE*! 🔥':b.date===iso(amanha)?'é *AMANHÃ*! ⏳':'está chegando! 🗓️';
+ const dia=when(b).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
+ const end=cfg.address;
+ return['💈 *BARBEARIA EXCLUSIVA* 💈','━━━━━━━━━━━━━━','',
+  `${ola}, *${String(b.client||'').trim().split(' ')[0]}*! 👋`,`Seu momento de dar aquele trato no visual ${quando}`,'',
+  `> 📅 *${dia[0].toUpperCase()+dia.slice(1)}*`,`> 🕒 *${b.time}*`,`> ✂️ Com *${barber(b.barber)?.name||'nossa equipe'}*`,
+  ...(b.names?[`> 💈 ${b.names}`]:[]),...(b.planUsed?.length&&!b.total?['> ⭐ Incluso no seu plano']:b.total?[`> 💰 ${money(b.total)}`]:[]),'',
+  ...(end?[`📍 *Onde estamos:* ${end}`,`https://maps.google.com/?q=${encodeURIComponent(end)}`,'']:[]),
+  'Responda com:','*1* ✅ Confirmo presença','*2* 🔄 Quero remarcar','',
+  '_Chegue 5 minutinhos antes. Até já!_ 👊'].join('\n')};
 function renderPlans(){const me=myDoc(),cr=credits(uid);
  $('#plans').innerHTML=cfg.plans.map(p=>`<div class="panel"><h3>${esc(p.name)}</h3><div class="stat"><b>${money(p.price)}</b></div><p>${planDesc(p)}</p>${cr&&cr.p.planId===p.id?`<p class="ok">Ativo até ${br(cr.p.end)}. Saldo: cortes ${cr.corte}, sobrancelhas ${cr.sobr}.</p>`:me.planReq===p.id&&!cr?'<p class="mut">Pedido enviado. O plano ativa após o pagamento na barbearia.</p>':`<button type="button" class="gold" data-act="plan" data-id="${esc(p.id)}" ${cr||!canWrite?'disabled':''}>Quero este plano</button>`}</div>`).join('');
  $('#aviso').innerHTML=(me.items||[]).filter(b=>!b.walk&&soon(b)).map(b=>`<div class="panel" style="margin-top:16px;border-left:4px solid var(--gold)"><b>Seu corte está chegando:</b> ${br(b.date)} às ${b.time} com ${esc(barber(b.barber)?.name||'')}.</div>`).join('')}
